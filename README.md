@@ -111,6 +111,22 @@ brew install bash gh ripgrep
 
 Agent typing `flock` or `sponge`? Those are `brew install flock moreutils`.
 
+## One zsh setting
+
+zsh is the default shell on macOS, and agents quote like bash users. They write `grep -rn TODO src --include=*.rs` or `gh api repos/o/r/alerts?state=open` without quotes. zsh reads `*` and `?` as file patterns, and when a pattern matches no file it aborts the whole command:
+
+```
+zsh: no matches found: --include=*.rs
+```
+
+bash passes the word through unchanged, which is what the agent meant. One line in `~/.zshenv` makes zsh do the same:
+
+```sh
+setopt NO_NOMATCH
+```
+
+It has to be `~/.zshenv`, not `~/.zshrc`. Agent harnesses start zsh as a non-interactive shell, and only `~/.zshenv` is read for every zsh. Patterns that do match files still expand as before.
+
 ## Roadmap
 
 Candidates, in rough order of how often agents reach for them. All are absent from stock macOS and unpackaged by homebrew-core, so none would shadow an existing command.
