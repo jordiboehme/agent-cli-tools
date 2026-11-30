@@ -27,7 +27,7 @@ name = "tac"
 path = "src/bin/tac.rs"
 
 [dependencies]
-libc = "=0.2.190"
+libc = "=0.2.191"
 
 [profile.release]
 lto = true
