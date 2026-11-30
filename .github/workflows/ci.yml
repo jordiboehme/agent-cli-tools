@@ -105,6 +105,6 @@ jobs:
         with:
           # The rust-toolchain.toml pin, so the action's container does not
           # resolve a different toolchain. Move it together with that file.
-          rust-version: '1.99.0'
+          rust-version: '1.100.1'
           arguments: --all-features --locked
           command: check
